@@ -166,7 +166,7 @@ done
 
 # Load command completions
 export fpath=(${HOME}/.zfunc $fpath)
-autoload bashcompinit && bashcompinit
+autoload -U +X bashcompinit && bashcompinit
 autoload -Uz compinit && compinit
 
 # The next line enables shell command completion for gcloud.
@@ -221,3 +221,5 @@ fi
 
 # Set up Rye environment
 [ -f ~/.rye/env ] && source ~/.rye/env
+
+complete -o nospace -C /home/tawdball/bin/mc mc
