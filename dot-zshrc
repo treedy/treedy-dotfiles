@@ -6,6 +6,14 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 PATH=$HOME/bin:$HOME/google-cloud-sdk/bin:$HOME/go/bin:$HOME/.local/bin
+
+# Kubernetes configuration
+export KUBECONFIG="${HOME}/.kube/config:${HOME}/.kube/kind.kubeconfig:${KUBECONFIG}"
+
+# Krew (kubectl extension manager) configuration
+export KREW_ROOT="${HOME}/.config/krew"
+PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+
 OS_ID=$(/usr/bin/uname)
 
 function isDarwin() {
