@@ -223,3 +223,16 @@ fi
 [ -f ~/.rye/env ] && source ~/.rye/env
 
 complete -o nospace -C /home/tawdball/bin/mc mc
+
+# VSCode shell
+[[ "$TERM_PROGRAM" == "vscode" ]] && . "$(code --locate-shell-integration-path zsh)"
+
+# GitHub completions
+if executable_exists gh; then
+  eval "$(gh completion -s zsh)"
+fi
+
+# GitButler completions
+if executable_exists but; then
+  eval "$(but completions zsh)"
+fi
