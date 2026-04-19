@@ -236,3 +236,8 @@ fi
 if executable_exists but; then
   eval "$(but completions zsh)"
 fi
+
+# Enable mise(-en-place)
+if executable_exists mise; then
+  eval "$(mise activate zsh)"
+fi
