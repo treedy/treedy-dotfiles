@@ -1,0 +1,65 @@
+# Zsh login shell configuration (sourced for login shells, after /etc/zprofile and before .zshrc).
+# PATH and Homebrew live here so they run after macOS /etc/zprofile (path_helper).
+
+# Strip Windows PATH entries inherited in WSL
+path=(${path:#/mnt/c/*})
+
+# Personal, tool, and Krew binaries (prepended ahead of system paths)
+path=(
+  "${KREW_ROOT:-$HOME/.krew}/bin"
+  "${HOME}/bin"
+  "${HOME}/google-cloud-sdk/bin"
+  "${HOME}/go/bin"
+  "${HOME}/.local/bin"
+  "${HOME}/.opencode/bin"
+  $path
+)
+
+# Rust and Cargo
+rust_path="stable-x86_64-unknown-linux-gnu"
+if isDarwin; then
+  rust_path="stable-aarch64-apple-darwin"
+fi
+path+=(
+  "${HOME}/.rustup/toolchains/${rust_path}/bin"
+  "${HOME}/.cargo/bin"
+)
+unset rust_path
+
+# Rye (Python virtualenv manager, rye-up.com)
+path+=("${HOME}/.rye/shims")
+if [ -f "${HOME}/.rye/env" ]; then
+  source "${HOME}/.rye/env"
+fi
+
+# Ensure standard system paths are present
+path+=(
+  /usr/local/sbin
+  /usr/local/bin
+  /usr/sbin
+  /usr/bin
+  /sbin
+  /bin
+)
+export PATH
+
+# Homebrew environment
+if isDarwin; then
+  BREWLOC="/opt/homebrew/bin/brew"
+else
+  BREWLOC="/home/linuxbrew/.linuxbrew/bin/brew"
+fi
+if [ -f "$BREWLOC" ]; then
+  # Sets PATH to `brew` and enables Homebrew shell environment
+  eval "$("$BREWLOC" shellenv)"
+fi
+unset BREWLOC
+
+# Preferred editor for local and remote sessions (resolved after PATH & Homebrew)
+if executable_exists nvim; then
+  export EDITOR='nvim'
+elif executable_exists vim; then
+  export EDITOR='vim'
+else
+  export EDITOR='vi'
+fi
