@@ -1,7 +1,8 @@
 # Oh My Zsh configuration
 
 # Theme (see https://github.com/ohmyzsh/ohmyzsh/wiki/Themes)
-ZSH_THEME="fino"
+# ZSH_THEME="mortalscumbag"
+ZSH_THEME="powerlevel10k/powerlevel10k"
 
 # History timestamp format
 HIST_STAMPS="yyyy-mm-dd"
