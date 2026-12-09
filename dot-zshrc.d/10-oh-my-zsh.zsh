@@ -16,6 +16,8 @@ plugins+=(docker kubectl kubectx)
 # Interactive ZSH nice-to-haves. Keep this line last for plugins.
 plugins+=(vi-mode zsh-autosuggestions zsh-syntax-highlighting)
 
+VI_MODE_SET_CURSOR=true
+
 if [ -f "$ZSH/oh-my-zsh.sh" ]; then
   source "$ZSH/oh-my-zsh.sh"
 else
