@@ -6,8 +6,10 @@ backup_file() {
 
 # Install applications
 ## Apt apps from `dpkg --get-selections`
+sudo apt-get update
+apt-cache dumpavail | sudo dpkg --merge-avail
 sudo dpkg --set-selections < ./dpkg.selections
-sudo apt-get deselect-upgrade
+sudo apt-get dselect-upgrade
 
 ## Install Brew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
