@@ -31,3 +31,6 @@ export SSH_KEY_PATH="~/.ssh/id_rsa"
 
 # NVM directory
 export NVM_DIR="${HOME}/.nvm"
+
+# Google Cloud location
+export GCLOUD=${HOME}/.local/share/google-cloud-sdk

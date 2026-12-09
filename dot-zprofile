@@ -8,7 +8,7 @@ path=(${path:#/mnt/c/*})
 path=(
   "${KREW_ROOT:-$HOME/.krew}/bin"
   "${HOME}/bin"
-  "${HOME}/google-cloud-sdk/bin"
+  "${GCLOUD}/bin"
   "${HOME}/go/bin"
   "${HOME}/.local/bin"
   "${HOME}/.opencode/bin"

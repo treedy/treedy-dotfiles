@@ -5,8 +5,8 @@
 autoload -U +X bashcompinit && bashcompinit
 
 # Google Cloud SDK
-if [ -f "${HOME}/google-cloud-sdk/completion.zsh.inc" ]; then
-  source "${HOME}/google-cloud-sdk/completion.zsh.inc"
+if [ -f "${GCLOUD}/completion.zsh.inc" ]; then
+  source "${GCLOUD}/completion.zsh.inc"
 fi
 
 # AWS CLI
