@@ -26,12 +26,6 @@ path+=(
 )
 unset rust_path
 
-# Rye (Python virtualenv manager, rye-up.com)
-path+=("${HOME}/.rye/shims")
-if [ -f "${HOME}/.rye/env" ]; then
-  source "${HOME}/.rye/env"
-fi
-
 # Ensure standard system paths are present
 path+=(
   /usr/local/sbin
