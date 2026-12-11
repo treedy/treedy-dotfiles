@@ -14,8 +14,12 @@ fpath=("${HOME}/.zfunc" $fpath)
 plugins=(git gh)
 plugins+=(docker kubectl kubectx)
 
+# ZSH vi Mode
+# See https://github.com/jeffreytse/zsh-vi-mode
+plugins+=(zsh-vi-mode)
+
 # Interactive ZSH nice-to-haves. Keep this line last for plugins.
-plugins+=(vi-mode zsh-autosuggestions zsh-syntax-highlighting)
+plugins+=(zsh-autosuggestions zsh-syntax-highlighting)
 
 VI_MODE_SET_CURSOR=true
 
