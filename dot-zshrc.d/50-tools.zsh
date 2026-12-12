@@ -28,6 +28,11 @@ if executable_exists thefuck; then
   eval "$(thefuck --alias f)"
 fi
 
+# mise (mise-en-place)
+if executable_exists mise; then
+  eval "$(mise activate zsh)"
+fi
+
 # VSCode shell integration
 if [[ "$TERM_PROGRAM" == "vscode" ]] && executable_exists code; then
   source "$(code --locate-shell-integration-path zsh)"
