@@ -1,0 +1,36 @@
+# Zsh environment configuration (sourced for all shells: login, interactive, and scripts).
+# Keep this file fast, quiet, and free of interactive-only setup.
+
+# Deduplicate PATH entries across nested shells
+typeset -U path PATH
+
+# Helpers available to all zsh startup files
+function isDarwin() {
+  [[ "$OSTYPE" == darwin* ]]
+}
+
+function executable_exists() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+# Timezone
+export TZ='America/New_York'
+
+# Kubernetes configuration (deduplicated colon-separated list)
+typeset -gxTU KUBECONFIG kubeconfig
+kubeconfig=("${HOME}/.kube/config" "${HOME}/.kube/kind.kubeconfig" $kubeconfig)
+
+# Krew (kubectl extension manager)
+export KREW_ROOT="${HOME}/.config/krew"
+
+# Oh My Zsh installation path
+export ZSH="${HOME}/.oh-my-zsh"
+
+# SSH key path
+export SSH_KEY_PATH="~/.ssh/id_rsa"
+
+# NVM directory
+export NVM_DIR="${HOME}/.nvm"
+
+# Google Cloud location
+export GCLOUD=${HOME}/.local/share/google-cloud-sdk

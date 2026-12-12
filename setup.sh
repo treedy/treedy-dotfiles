@@ -6,8 +6,10 @@ backup_file() {
 
 # Install applications
 ## Apt apps from `dpkg --get-selections`
+sudo apt-get update
+apt-cache dumpavail | sudo dpkg --merge-avail
 sudo dpkg --set-selections < ./dpkg.selections
-sudo apt-get deselect-upgrade
+sudo apt-get dselect-upgrade
 
 ## Install Brew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -36,6 +38,10 @@ stow --dotfiles -t ${HOME} .
 
 # Install zsh theme Powerlevel10k
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+
+# Install zsh-vi-mode plugin
+git clone https://github.com/jeffreytse/zsh-vi-mode \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-vi-mode
 
 # Display more instructions
 RED="\033[1;31m"
