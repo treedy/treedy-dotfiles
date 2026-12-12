@@ -33,8 +33,8 @@ if ! which zsh >/dev/null 2>&1; then
   sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
 
-# Link all the dotfiles to ~
-stow --dotfiles -t ${HOME} .
+# Link dotfiles packages to ~
+stow --dotfiles -t "${HOME}" aliases bash tmux vim zsh
 
 # Install zsh theme Powerlevel10k
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
