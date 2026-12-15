@@ -32,7 +32,7 @@
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
-(setq doom-font (font-spec :family "JetBrains Mono"))
+;; (setq doom-font (font-spec :family "JetBrains Mono"))
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
@@ -98,3 +98,6 @@
         ;; '((?X . "☑")
           ;; (?- . "⊟")
           ;; (?\s . "☐"))))
+
+;; Don't ask to quit Emacs
+(setq confirm-kill-emacs nil)
