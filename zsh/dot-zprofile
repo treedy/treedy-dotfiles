@@ -12,6 +12,7 @@ path=(
   "${HOME}/go/bin"
   "${HOME}/.local/bin"
   "${HOME}/.opencode/bin"
+  "${HOME}/.config/emacs/bin"
   $path
 )
 
@@ -50,7 +51,9 @@ fi
 unset BREWLOC
 
 # Preferred editor for local and remote sessions (resolved after PATH & Homebrew)
-if executable_exists nvim; then
+if executable_exists emacs; then
+  export EDITOR='emacs'
+elif executable_exists nvim; then
   export EDITOR='nvim'
 elif executable_exists vim; then
   export EDITOR='vim'
